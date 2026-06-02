@@ -3,18 +3,10 @@ import pandas as pd
 
 raw_path = Path("data/raw")
 
-for file in raw_path.glob("*.csv"):
+for file in sorted(raw_path.glob("*.csv")):
+    df = pd.read_csv(file)
 
     print("\n" + "="*50)
     print(file.name)
-
-    df = pd.read_csv(file)
-
-    print("Shape:")
-    print(df.shape)
-
-    print("\nColumns:")
-    print(df.dtypes)
-
-    print("\nHead:")
+    print("Shape:", df.shape)
     print(df.head())
